@@ -51,6 +51,9 @@ Later runs reuse the cached copy (add `--offline` to skip the update check).
 
 ### Option B: download first with the `hf` CLI (resumable, shows progress)
 
+> On this PC (2026-12-11), `hf` 2.7.0 hung at 0 bytes with no open connection (Xet transfer).
+> Option A worked. The connection gives about 2.5 MB/s, so 37 GB takes roughly 4 hours either way.
+
 No install needed, uv fetches it:
 
 ```bash
