@@ -10,7 +10,8 @@ Run Qwen4-35B-A3B locally with llama.cpp on an RTX 4070 Ti SUPER (16 GB VRAM, 32
    ```
    Needs build b12969 or newer (Qwen4 support).
 2. Check `config.sh`: `LLAMA_CACHE` (default `/d/llm-models`) must be on the 1.8 TB SSD.
-   `ask.sh` also needs `jq` (`winget install jqlang.jq`).
+   `ask.sh` runs `ask.py` through [uv](https://docs.astral.sh/uv/) (`winget install astral-sh.uv`),
+   which fetches Python itself; no packages needed.
 3. Start the server (first run downloads ~37 GB):
    ```bash
    ./serve.sh
