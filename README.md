@@ -4,11 +4,12 @@ Run Qwen4-35B-A3B locally with llama.cpp on an RTX 4070 Ti SUPER (16 GB VRAM, 32
 
 ## Setup
 
-1. Install llama.cpp:
-   ```bash
-   winget install llama.cpp
-   ```
-   Needs build b12969 or newer (Qwen4 support).
+1. Install llama.cpp (CUDA build, b12969 or newer for Qwen4): from
+   https://github.com/ggml-org/llama.cpp/releases unzip both
+   `llama-bXXXXX-bin-win-cuda-13.5-x64.zip` and `cudart-llama-bin-win-cuda-13.5-x64.zip`
+   into `D:\apps\llama.cpp` (`LLAMA_DIR` in `config.sh`). Don't use `winget install llama.cpp`:
+   it installs the slower Vulkan build. Installed: b13159.
+   Which model to run and how to download it: [MODELS.md](MODELS.md).
 2. Check `config.sh`: `LLAMA_CACHE` (default `/d/llm-models`) must be on the 1.8 TB SSD.
    `ask.sh` runs `ask.py` through [uv](https://docs.astral.sh/uv/) (`winget install astral-sh.uv`),
    which fetches Python itself; no packages needed.
@@ -17,8 +18,6 @@ Run Qwen4-35B-A3B locally with llama.cpp on an RTX 4070 Ti SUPER (16 GB VRAM, 32
    ./serve.sh
    ```
    Check the startup log mentions your RTX 4070 Ti SUPER under **CUDA**.
-   If it only shows Vulkan or CPU, the installed build is not CUDA: get the
-   `win-cuda` zip from https://github.com/ggml-org/llama.cpp/releases instead.
 4. Open http://localhost:8080 (web chat UI), or:
    ```bash
    ./ask.sh "Explain MoE models in two sentences."

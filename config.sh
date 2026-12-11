@@ -1,7 +1,12 @@
 # Edit these, then run ./serve.sh
 
-# Hugging Face repo:quant. Q4_K_M = 37 GB file, of which ~14 GB is the
-# n-gram table that llama.cpp reads lazily from disk (keep it on an SSD).
+# llama.cpp CUDA build (official win-cuda-13.5-x64 zip + cudart zip, unpacked here).
+# Empty = use llama-server from PATH.
+LLAMA_DIR="/d/apps/llama.cpp"
+
+# Hugging Face repo:quant, or a local .gguf path. Which one to pick: MODELS.md.
+# Q4_K_M = 37 GB file, of which ~14 GB is the n-gram table that llama.cpp
+# reads lazily from disk (keep it on an SSD).
 MODEL="bartowski/Qwen4-35B-A3B-GGUF:Q4_K_M"
 
 # Where downloaded models are cached. Put this on the 1.8 TB SSD.
