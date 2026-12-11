@@ -1,0 +1,43 @@
+# local-llm
+
+Run Qwen4-35B-A3B locally with llama.cpp on an RTX 4070 Ti SUPER (16 GB VRAM, 32 GB RAM).
+
+## Setup
+
+1. Install llama.cpp:
+   ```bash
+   winget install llama.cpp
+   ```
+   Needs build b12969 or newer (Qwen4 support).
+2. Check `config.sh`: `LLAMA_CACHE` (default `/d/llm-models`) must be on the 1.8 TB SSD.
+   `ask.sh` also needs `jq` (`winget install jqlang.jq`).
+3. Start the server (first run downloads ~37 GB):
+   ```bash
+   ./serve.sh
+   ```
+   Check the startup log mentions your RTX 4070 Ti SUPER under **CUDA**.
+   If it only shows Vulkan or CPU, the installed build is not CUDA: get the
+   `win-cuda` zip from https://github.com/ggml-org/llama.cpp/releases instead.
+4. Open http://localhost:8080 (web chat UI), or:
+   ```bash
+   ./ask.sh "Explain MoE models in two sentences."
+   ```
+
+## API
+
+OpenAI-compatible at `http://localhost:8080/v1` (any API key). Point any
+OpenAI client, Continue, Open WebUI or Home Assistant at it.
+
+## Tuning (16 GB VRAM)
+
+Watch VRAM in Task Manager, then adjust `config.sh`:
+
+| Symptom | Change |
+|---|---|
+| Out of memory at load | raise `N_CPU_MOE`, lower `CTX` or `MOE_CACHE_MIB` |
+| VRAM to spare | lower `N_CPU_MOE`, then raise `MOE_CACHE_MIB` |
+
+Extra flags pass through: `./serve.sh --spec-type draft-mtp` enables the
+model's built-in multi-token prediction (faster decoding).
+
+Smaller/faster alternative: lower quant in `MODEL`, e.g. `:IQ3_M` (31 GB).
