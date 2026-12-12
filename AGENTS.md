@@ -7,9 +7,11 @@ text-to-video with sound (LTX-2.5) with stable-diffusion.cpp.
 - All settings live in `config.sh`. `serve.sh` starts llama.cpp's server (web UI on :8080),
   `ask.sh` is a smoke test, `mcp.json` gives the LLM web search (README.md).
 - Video: `get-video-model.sh` downloads LTX-2.5, `video.sh prompts/NAME.txt` makes
-  `videos/NAME-s<seed>.webm` (VIDEO.md). Model choices and measurements: MODELS.md.
+  `videos/NAME-s<seed>.webm` (VIDEO.md); `vhs.sh` adds a VHS look with ffmpeg. Model choices and measurements: MODELS.md.
 - Keep it KISS and lean: plain bash, no extra dependencies. Prefer free/open-source tools.
   Python only as stdlib scripts run with `uv run`.
+- Prompts: describe only what should be seen. A word in a negation ("never X") or in the
+  negative prompt pulls or pushes that whole concept, e.g. "glass" there removed the wine glass.
 
 ## Gotchas
 

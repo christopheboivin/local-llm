@@ -84,6 +84,18 @@ Video generation is partly luck: run the same prompt 2-3 times (new seed each ti
 If an action is skipped, say it earlier and more plainly, or raise `VIDEO_CFG` a little.
 Handy: ask the LLM (`./serve.sh`, before stopping it) to turn a rough idea into a prompt in this order.
 
+## VHS look (`vhs.sh`)
+
+LTX doesn't really know the VHS look from the prompt. Generate a clean video, then:
+
+```bash
+./vhs.sh videos/NAME-s<seed>.webm    # -> videos/NAME-s<seed>-vhs.mp4, takes seconds
+```
+
+It softens the picture with halos, smears the colors sideways, adds grain and scan lines, and
+gives the sound a tape bandwidth with a little hiss. Needs ffmpeg (`winget install Gyan.FFmpeg`).
+The tuning is in the filter lines of `vhs.sh`, one comment per step.
+
 Stop the LLM server first: together they need more than 32 GB of RAM, and Windows would
 then write to its pagefile on the SSD non-stop. `video.sh` refuses to start while it runs.
 
