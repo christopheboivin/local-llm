@@ -63,11 +63,13 @@ Generation runs at ~75 tok/s; what feels slow is Qwen4 thinking at `high` effort
 `mcp.json` gives the model two tools through
 [duckduckgo-mcp-server](https://github.com/nickclyde/duckduckgo-mcp-server) (free, no API key):
 `web_search` (DuckDuckGo) and `web_fetch_content` (reads a page; refuses local/private addresses).
-Install it once (llama-server waits only 10 s for an MCP server at startup, too short for `uvx`):
+Install it once, from your own Git Bash (an install run from inside the Claude desktop app
+lands in an app-private AppData that other programs can't see):
 
 ```bash
 uv tool install duckduckgo-mcp-server==0.7.0
 ```
 
-Check it's loaded: the **MCP servers** page of the web UI, or `curl localhost:8080/tools`.
+Check it's loaded: `./serve.sh` logs `MCP warmup: 'web' discovered 3 tools`, and the
+**MCP servers** page of the web UI lists `web`.
 Set `MCP_CONFIG=""` in `config.sh` to turn it off.
