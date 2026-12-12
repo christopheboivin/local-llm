@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "web": {
+      "command": "uvx",
+      "args": ["duckduckgo-mcp-server@0.7.0"],
+      "timeout_ms": 60000
+    }
+  }
+}

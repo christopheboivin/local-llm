@@ -21,7 +21,11 @@ case "$MODEL" in
   *)      SRC=(-hf "$MODEL") ;;  # Hugging Face repo:quant, downloaded on first run
 esac
 
+EXTRA=()
+[ -n "$REASONING_EFFORT" ] && EXTRA+=(--reasoning-effort "$REASONING_EFFORT")
+[ -n "$MCP_CONFIG" ] && EXTRA+=(--mcp-servers-config "$MCP_CONFIG")
+
 exec "${BIN[@]}" "${SRC[@]}" \
   --port "$PORT" -c "$CTX" --jinja \
   -fit off -ngl 99 --n-cpu-moe "$N_CPU_MOE" --moe-cache-mib "$MOE_CACHE_MIB" \
-  $SAMPLING "$@"
+  $SAMPLING "${EXTRA[@]}" "$@"

@@ -20,6 +20,14 @@ CTX=32768            # context length (tokens); lower it to save VRAM
 N_CPU_MOE=20         # expert layers kept in system RAM; lower = faster, more VRAM
 MOE_CACHE_MIB=2048   # VRAM cache for hot experts; raise while VRAM allows
 
+# Thinking before answering: minimal, low, medium, high (Qwen4's default) or xhigh.
+# low ≈ 2x faster replies on everyday questions; pick per chat in the web UI if needed.
+REASONING_EFFORT=low
+
+# Tools from MCP servers (mcp.json: DuckDuckGo web search + page reading via uvx).
+# Empty = no tools.
+MCP_CONFIG="mcp.json"
+
 # --- Video: stable-diffusion.cpp + LTX-2.5 (see VIDEO.md) ---
 SD_DIR="/d/apps/sd.cpp"            # official win-cuda12 zip + cudart zip, unpacked here
 VIDEO_DIR="/d/llm-models/ltx-2.5"  # filled by ./get-video-model.sh (~44 GB)

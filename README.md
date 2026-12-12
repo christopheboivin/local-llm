@@ -51,3 +51,17 @@ the extra tokens it checks hit more CPU-side experts (measured 2026-12-12, warm,
 The first request after a start is much slower (~18 tok/s) while caches warm up.
 
 Smaller/faster alternative: lower quant in `MODEL`, e.g. `:IQ3_M` (31 GB).
+
+## Thinking effort
+
+Generation runs at ~75 tok/s; what feels slow is Qwen4 thinking at `high` effort by default.
+`REASONING_EFFORT=low` in `config.sh` halves reply time on everyday questions
+(measured: 19.6 s at default effort, 10.5 s at `low`). Raise it for hard problems.
+
+## Web search
+
+`mcp.json` gives the model two tools through
+[duckduckgo-mcp-server](https://github.com/nickclyde/duckduckgo-mcp-server) (free, no API key):
+`web_search` (DuckDuckGo) and `web_fetch_content` (reads a page; refuses local/private addresses).
+llama-server starts it on demand with `uvx`. Check it's loaded: the **MCP servers** page of
+the web UI, or `curl localhost:8080/tools`. Set `MCP_CONFIG=""` in `config.sh` to turn it off.
