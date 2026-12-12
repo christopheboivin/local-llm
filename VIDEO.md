@@ -14,6 +14,10 @@ for image/video models. Native binary, CUDA, no Python.
    ```bash
    ./get-video-model.sh
    ```
+   Check progress, speed and time left from another terminal:
+   ```bash
+   ./download-status.sh
+   ```
 3. **Generate:**
    ```bash
    ./video.sh "A wide aerial shot of a red vintage convertible on a coastal cliff road at sunset, waves crashing below"
