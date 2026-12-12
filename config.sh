@@ -20,5 +20,16 @@ CTX=32768            # context length (tokens); lower it to save VRAM
 N_CPU_MOE=20         # expert layers kept in system RAM; lower = faster, more VRAM
 MOE_CACHE_MIB=2048   # VRAM cache for hot experts; raise while VRAM allows
 
+# --- Video: stable-diffusion.cpp + LTX-2.5 (see VIDEO.md) ---
+SD_DIR="/d/apps/sd.cpp"            # official win-cuda12 zip + cudart zip, unpacked here
+VIDEO_DIR="/d/llm-models/ltx-2.5"  # filled by ./get-video-model.sh (~44 GB)
+VIDEO_MODEL="ltx-2.5-22b-dev-transformer-Q4_K_M.gguf"
+VIDEO_LLM="gemma4-12b-with-proj-ltx-2.5-Q8_0.gguf"   # made from the bf16 file on first ./video.sh
+VIDEO_VAE="ltx-2.5-video-vae-conv-bf16.safetensors"
+VIDEO_AUDIO_VAE="ltx-2.5-audio-vae-bf16.safetensors"
+VIDEO_W=1280 VIDEO_H=720   # multiples of 32
+VIDEO_FRAMES=121           # 8n+1; 121 frames = 5 s at 24 fps
+VIDEO_FPS=24
+
 # Qwen recommended sampling
 SAMPLING="--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0"
