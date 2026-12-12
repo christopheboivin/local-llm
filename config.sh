@@ -35,9 +35,14 @@ VIDEO_MODEL="ltx-2.5-22b-dev-transformer-Q4_K_M.gguf"
 VIDEO_LLM="gemma4-12b-with-proj-ltx-2.5-Q8_0.gguf"   # made from the bf16 file on first ./video.sh
 VIDEO_VAE="ltx-2.5-video-vae-conv-bf16.safetensors"
 VIDEO_AUDIO_VAE="ltx-2.5-audio-vae-bf16.safetensors"
-VIDEO_W=1280 VIDEO_H=720   # multiples of 32
-VIDEO_FRAMES=121           # 8n+1; 121 frames = 5 s at 24 fps
+VIDEO_W=768 VIDEO_H=448    # multiples of 32; quick drafts. Final: 1280x720 (~3x slower)
+VIDEO_FRAMES=145           # 8n+1; frames / fps = seconds: 97 = 4 s, 145 = 6 s, 241 = 10 s
 VIDEO_FPS=24
+VIDEO_STEPS=40             # more = follows the prompt better, slower (sd-cli's own default: 20)
+VIDEO_CFG=4.5              # how strongly the prompt steers: ~3 loose, ~5 strict (colors may burn)
+VIDEO_SEED=${VIDEO_SEED:-random}   # random = a new take each run; the seed goes in the file name
+# Things to avoid in every video. Don't put "blurry" or "low quality" here if you want lo-fi looks.
+VIDEO_NEG="deformed hands, distorted face, extra fingers, subtitles, text, watermark"
 
 # Qwen recommended sampling
 SAMPLING="--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0"

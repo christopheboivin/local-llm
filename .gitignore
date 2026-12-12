@@ -2,3 +2,5 @@
 *.log
 videos/
 *.webm
+prompts/*
+!prompts/example.txt
