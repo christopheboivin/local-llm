@@ -4,6 +4,12 @@ set -euo pipefail
 cd "$(dirname "$0")"
 source ./config.sh
 
+# Any HTTP answer (even 503 while loading) means a server already holds the port and the RAM.
+if curl -s -o /dev/null --max-time 2 "http://localhost:$PORT/health"; then
+  echo "A server is already running on http://localhost:$PORT: stop it first (Ctrl+C in its window)." >&2
+  exit 1
+fi
+
 [ -n "$LLAMA_CACHE" ] && export LLAMA_CACHE && mkdir -p "$LLAMA_CACHE"
 [ -n "$LLAMA_DIR" ] && export PATH="$LLAMA_DIR:$PATH"
 
