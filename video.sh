@@ -22,9 +22,9 @@ BF16="$VIDEO_DIR/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors"
 if [ ! -f "$VIDEO_DIR/$VIDEO_LLM" ]; then
   [ -f "$BF16" ] || { echo "Model files missing: run ./get-video-model.sh" >&2; exit 1; }
   echo "First run: converting the text encoder to Q8_0 (one time, a few minutes)..."
-  TMP="$VIDEO_DIR/${VIDEO_LLM%.gguf}.tmp.gguf"
-  "$SD" -M convert -m "$BF16" --type q8_0 -o "$TMP"
-  mv "$TMP" "$VIDEO_DIR/$VIDEO_LLM"
+  PART="$VIDEO_DIR/${VIDEO_LLM%.gguf}.tmp.gguf"
+  "$SD" -M convert -m "$BF16" --type q8_0 -o "$PART"
+  mv "$PART" "$VIDEO_DIR/$VIDEO_LLM"
   echo "Done. You can delete $BF16 to free 26 GB."
 fi
 
