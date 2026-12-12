@@ -41,8 +41,9 @@ VIDEO_FPS=24
 VIDEO_STEPS=40             # more = follows the prompt better, slower (sd-cli's own default: 20)
 VIDEO_CFG=4.5              # how strongly the prompt steers: ~3 loose, ~5 strict (colors may burn)
 VIDEO_SEED=${VIDEO_SEED:-random}   # random = a new take each run; the seed goes in the file name
-# Things to avoid in every video. Don't put "blurry" or "low quality" here if you want lo-fi looks.
-VIDEO_NEG="deformed hands, distorted face, extra fingers, subtitles, text, watermark"
+# Things to avoid in every video: quality words only. Naming objects or body parts here (face, hands...)
+# pushes the model away from them. Lo-fi looks (VHS) are added afterwards with vhs.sh.
+VIDEO_NEG="worst quality, low quality, blurry, jittery, distorted, artifacts"
 
 # Qwen recommended sampling
 SAMPLING="--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0"

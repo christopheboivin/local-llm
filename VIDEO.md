@@ -59,7 +59,7 @@ still applies**: read it on the Lightricks page before using the videos.
 | `VIDEO_STEPS` | 40 | more = follows the prompt better, slower |
 | `VIDEO_CFG` | 4.5 | how strongly the prompt steers: ~3 loose, ~5 strict |
 | `VIDEO_SEED` | random | a new take each run; the seed goes in the file name |
-| `VIDEO_NEG` | hands, faces, text... | what to avoid in every video (keep "blurry" out for lo-fi looks) |
+| `VIDEO_NEG` | worst quality, blurry... | quality words only: an object or body part named here gets pushed out of the video |
 
 Extra `sd-cli` flags go after the prompt and win over `config.sh` for that run:
 
@@ -74,13 +74,17 @@ VIDEO_SEED=960291159 ./video.sh prompts/example.txt # same take again (seed from
 One file per idea in `prompts/` (only `example.txt` is tracked by git). Lines are joined, so wrap
 freely, and quotes or apostrophes need no escaping. LTX pays most attention to what comes first:
 
-1. **Look/style**: "VHS camcorder footage from 1987, grainy...", "35 mm film, shallow depth of field".
+1. **Look/style**: "home video, handheld", "35 mm film, shallow depth of field" (VHS: use `vhs.sh`).
 2. **Who and the main action**, in plain present tense: "An old man raises a glass toward the camera".
 3. **Speech** in quotes, with the language: `says in French: "..."`.
 4. **Setting and light**, then **camera**: "handheld", "slow push-in", "static tripod shot".
 5. **Audio**: voices, ambience, music.
 
-Video generation is partly luck: run the same prompt 2-3 times (new seed each time) and keep the best.
+LTX wants **detailed** prompts (5-8 sentences): a short one leaves the seed in charge (a 4-line
+prompt gave a red cartoon on a tray). Describe only what should be seen: "never X" and the negative
+prompt pull or push the whole concept X. Video generation is partly luck: run the same prompt 2-3
+times (new seed each time) and keep the best. Every video stores its prompt and settings:
+`ffprobe -v error -show_entries format_tags videos/NAME.webm`.
 If an action is skipped, say it earlier and more plainly, or raise `VIDEO_CFG` a little.
 Handy: ask the LLM (`./serve.sh`, before stopping it) to turn a rough idea into a prompt in this order.
 
