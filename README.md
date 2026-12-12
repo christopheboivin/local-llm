@@ -72,4 +72,20 @@ uv tool install duckduckgo-mcp-server==0.7.0
 
 Check it's loaded: `./serve.sh` logs `MCP warmup: 'web' discovered 3 tools`, and the
 **MCP servers** page of the web UI lists `web`.
+
+### Reading pages on this network (NAT64)
+
+The Orange connection here answers IPv4-only sites with NAT64 addresses (`64:ff9b::…`),
+which the tool's SSRF guard refuses ("resolves to non-public address"), so most pages
+can't be read. Fix (keeps the guard: it checks the IPv4 inside the NAT64 address), from
+your own Git Bash, again after each reinstall or upgrade of the tool:
+
+```bash
+./patch-mcp-nat64.sh
+```
+
+Not chosen for now: `DDG_ALLOW_PRIVATE_URLS=1` (turns the guard off, so the model could
+read the LAN), or **later**: set Windows to a DNS without DNS64 (e.g. Cloudflare
+`1.1.1.1`). That's a clean fix at the source, but it changes DNS for the whole PC, so
+check the side effects first. Worth reporting upstream to duckduckgo-mcp-server too.
 Set `MCP_CONFIG=""` in `config.sh` to turn it off.
