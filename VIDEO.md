@@ -63,4 +63,7 @@ Extra `sd-cli` flags go after the output name, e.g. a quick low-res test:
 ./video.sh "a cat surfing a wave" cat.webm -W 768 -H 448 --video-frames 49
 ```
 
+Stop the LLM server first: together they need more than 32 GB of RAM, and Windows would
+then write to its pagefile on the SSD non-stop. `video.sh` refuses to start while it runs.
+
 Out of memory? Add `--vae-tiling` (decodes the video in tiles), lower the resolution or frames.

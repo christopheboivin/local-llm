@@ -5,6 +5,12 @@ set -euo pipefail
 cd "$(dirname "$0")"
 source ./config.sh
 SD="$SD_DIR/sd-cli.exe"
+
+# The LLM server (~21 GB RAM) plus LTX-2.5 exceed 32 GB: Windows would page to the SSD.
+if curl -s -o /dev/null --max-time 2 "http://localhost:$PORT/health"; then
+  echo "The LLM server is running on http://localhost:$PORT: stop it first (Ctrl+C in its window)." >&2
+  exit 1
+fi
 PROMPT=${1:?usage: ./video.sh "prompt" [out.webm] [extra sd-cli flags]}
 shift
 OUT=${1:-videos/$(date +%Y%m%d-%H%M%S).webm}
