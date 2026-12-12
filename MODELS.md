@@ -75,4 +75,5 @@ quant of a repo: https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF/tree/main
 1. The startup log should show `CUDA0: NVIDIA GeForce RTX 4070 Ti SUPER`.
 2. Run `./ask.sh` and note the tok/s.
 3. Watch VRAM and RAM in Task Manager, then tune `N_CPU_MOE` / `MOE_CACHE_MIB` using the table in README.md.
-4. Try `./serve.sh --spec-type draft-mtp --spec-draft-n-max 3` (MTP speculative decoding) and compare tok/s.
+4. Measured on this PC (2026-12-12): ~75 tok/s warm, VRAM 15.9 of 16.4 GB, ~22 GB RAM.
+   MTP speculative decoding made it slower (see README.md), so it stays off.

@@ -37,7 +37,16 @@ Watch VRAM in Task Manager, then adjust `config.sh`:
 | Out of memory at load | raise `N_CPU_MOE`, lower `CTX` or `MOE_CACHE_MIB` |
 | VRAM to spare | lower `N_CPU_MOE`, then raise `MOE_CACHE_MIB` |
 
-Extra flags pass through: `./serve.sh --spec-type draft-mtp` enables the
-model's built-in multi-token prediction (faster decoding).
+Extra flags pass through to llama-server, e.g. `./serve.sh --spec-type draft-mtp`
+(the model's built-in multi-token prediction). On this PC MTP is **slower**, because
+the extra tokens it checks hit more CPU-side experts (measured 2026-12-12, warm, 600-token replies):
+
+| Setting | tok/s |
+|---|---|
+| default (no MTP) | **75** |
+| `--spec-type draft-mtp --spec-draft-n-max 1` | 40 |
+| `--spec-type draft-mtp --spec-draft-n-max 3` | 27 |
+
+The first request after a start is much slower (~18 tok/s) while caches warm up.
 
 Smaller/faster alternative: lower quant in `MODEL`, e.g. `:IQ3_M` (31 GB).
