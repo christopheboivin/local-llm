@@ -47,3 +47,6 @@ VIDEO_NEG="worst quality, low quality, blurry, jittery, distorted, artifacts"
 
 # Qwen recommended sampling
 SAMPLING="--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0"
+
+# --- Video editing: ComfyUI + Qwen-Image-Edit + Wan VACE (see COMFYUI.md) ---
+COMFY_DIR="/d/apps/ComfyUI_windows_portable"   # official portable build, unpacked by ./get-comfyui.sh

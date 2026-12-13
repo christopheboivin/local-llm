@@ -8,6 +8,8 @@ text-to-video with sound (LTX-2.5) with stable-diffusion.cpp.
   `ask.sh` is a smoke test, `mcp.json` gives the LLM web search (README.md).
 - Video: `get-video-model.sh` downloads LTX-2.5, `video.sh prompts/NAME.txt` makes
   `videos/NAME-s<seed>.webm` (VIDEO.md); `vhs.sh` adds a VHS look with ffmpeg. Model choices and measurements: MODELS.md.
+- Video editing: `get-comfyui.sh` installs ComfyUI portable (in `COMFY_DIR`) with Qwen-Image-Edit
+  and Wan VACE; the method is in COMFYUI.md. Its `run_nvidia_gpu.bat` must start from its own folder.
 - Keep it KISS and lean: plain bash, no extra dependencies. Prefer free/open-source tools.
   Python only as stdlib scripts run with `uv run`.
 - Prompts: describe only what should be seen. A word in a negation ("never X") or in the
