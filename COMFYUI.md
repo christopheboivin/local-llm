@@ -44,26 +44,35 @@ ffmpeg -i my-video.mp4 -t 5 -vf "fps=16,scale=832:480:force_original_aspect_rati
 ffmpeg -i clip.mp4 -frames:v 1 first.png
 ```
 
-**1. Edit the first frame.** Workflow → Browse Templates → *Qwen Image Edit 2511*.
-- Replace the **Load Diffusion Model** box with **Unet Loader (GGUF)** (double-click the canvas,
-  type "gguf") set to `qwen-image-edit-2511-Q4_K_M.gguf`, and wire its MODEL output where the
-  old box was connected.
-- Turn **Enable 4steps LoRA?** on (4 steps instead of 40).
-- Load `first.png` in the first **Load Image** box and delete the second one (it's for a
+**1. Edit the first frame.** Workflow → Browse Templates → *Qwen Image Edit 2511 - Material
+Replacement* (despite its name, the plain image-edit template).
+- It warns about missing models (`qwen_image_edit_2511_fp8mixed`...): close the window, download
+  nothing. We use the GGUF version of the same model.
+- The big **Image Edit (Qwen-Image 2511)** box is a group of boxes: open it with the icon at its
+  top right. Inside, replace **Load Diffusion Model** with **Unet Loader (GGUF)** (double-click
+  the canvas, type "gguf") set to `qwen-image-edit-2511-Q4_K_M.gguf`, and wire its MODEL output
+  where the old box was connected. Go back with the breadcrumb at the top left.
+- Set **enable_turbo_mode** to true (the 4-step LoRA: 4 steps instead of 40).
+- Load `first.png` in the first **Load Image** box and delete the link to `image2` (it's for a
   second reference picture).
 - Prompt, e.g. `Make the man extremely muscular, like a bodybuilder, with huge arms and chest.
   Keep his face, clothes, pose, background and lighting unchanged.`
 - Run. Retry with another seed until you like it; it lands in `ComfyUI/output`.
 
-**2. Carry it over the video.** Workflow → Browse Templates → *Wan VACE 14B Video to Video*.
-- Same swap: **Unet Loader (GGUF)** with `Wan2.1_14B_VACE-Q4_K_M.gguf`.
+**2. Carry it over the video.** Workflow → Browse Templates → *Wan2.1 VACE Control Video*.
+- Close the missing-models window again (it wants the fp16 versions).
+- In the **14B** group, replace **Load Diffusion Model** with **Unet Loader (GGUF)** set to
+  `Wan2.1_14B_VACE-Q4_K_M.gguf`. Leave the **1.3B** group bypassed (purple).
+- **Load CLIP** (the active one, `umt5_xxl_fp16`): pick `umt5_xxl_fp8_e4m3fn_scaled.safetensors`.
 - **Load Video**: `clip.mp4`. **Load Image** (reference): your edited frame.
-- Replace the **Canny** box with **DWPose Estimator** (from comfyui_controlnet_aux): it turns
-  each frame into a skeleton.
+- The control video goes through a bypassed **Canny** box, so the raw frames would be used and
+  bring the slim body back. Replace it with **DWPose Estimator** (from comfyui_controlnet_aux):
+  `GetVideoComponents` images → DWPose → `control_video` of **WanVaceToVideo**. It turns each
+  frame into a skeleton.
 - **WanVaceToVideo**: width 832, height 480, length 81.
 - Prompt: describe the edited result, e.g. `A very muscular bodybuilder man ...`.
-- The template's speed-up LoRA (CausVid) isn't downloaded: bypass it (select it, Ctrl+B) and
-  use steps 20, cfg 6 in the KSampler, or get the LoRA for steps 4, cfg 1.
+- The CausVid speed-up LoRA is on (strength 0.3), hence steps 4 and cfg 1 in the KSampler. If
+  the result is poor, bypass it (select it, Ctrl+B) and use steps 20, cfg 6 (about 5x slower).
 
 **3. Put the original sound back** (Wan makes no sound):
 
