@@ -7,7 +7,7 @@ text-to-video with sound (LTX-2.5) with stable-diffusion.cpp.
 - All settings live in `config.sh`. `serve.sh` starts llama.cpp's server (web UI on :8080),
   `ask.sh` is a smoke test, `mcp.json` gives the LLM web search (README.md).
 - Video: `get-video-model.sh` downloads LTX-2.5, `video.sh prompts/NAME.txt` makes
-  3 takes `videos/NAME-s<seed>.webm` (VIDEO.md); `vhs.sh` adds a VHS look with ffmpeg. Model choices and measurements: MODELS.md.
+  3 takes `videos/NAME-s<seed>.webm` (VIDEO.md); `vhs.sh` adds a VHS look with ffmpeg; `clean.sh FILE` copies an image or video without its metadata (prompt, seed, paths) for publishing. Model choices and measurements: MODELS.md.
 - Image: `get-image-model.sh` downloads FLUX 3 Image Klein, `image.sh prompts/NAME.txt` makes
   `images/NAME-s<seed>.png` (IMAGE.md).
 - Video editing: `get-comfyui.sh` installs ComfyUI portable (in `COMFY_DIR`) with Qwen-Image-Edit

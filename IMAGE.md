@@ -48,3 +48,7 @@ first frame to animate later.
 
 Prompts: describe what should be seen, subject first, as for videos (VIDEO.md). There is no
 negative prompt at CFG 1.
+
+Every image stores its prompt, seed and model paths (read them with
+`/d/apps/sd.cpp/sd-cli.exe -M metadata --image images/NAME.png`). Before publishing,
+`./clean.sh images/NAME.png` makes `NAME-clean.png` without them, same pixels.

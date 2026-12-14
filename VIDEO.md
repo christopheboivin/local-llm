@@ -109,7 +109,8 @@ gave a red cartoon on a tray); "never X" and the negative prompt pull or push th
 "1950s rock and roll music" gave singing over the whole clip (removing that line alone fixed it); a hand that leaves the frame or holds
 an object can't also do a gesture (a glass vanished when the same hand raised a thumb).
 Video generation is partly luck: each run makes 3 takes (a new seed each), keep the best. Every
-video stores its prompt and settings: `ffprobe -v error -show_entries format_tags videos/NAME.webm`.
+video stores its prompt, settings and model paths: `ffprobe -v error -show_entries format_tags videos/NAME.webm`.
+Before publishing, `./clean.sh videos/NAME.webm` makes `NAME-clean.webm` without them (streams copied as is).
 If an action is skipped, say it more plainly, or raise `VIDEO_CFG` a little. Lightricks' own
 example guides the picture at 3.0 and the sound at 7.0; sd-cli has one `--cfg-scale` for both.
 Handy: ask the LLM (`./serve.sh`, before stopping it) to turn a rough idea into a prompt in this order.
