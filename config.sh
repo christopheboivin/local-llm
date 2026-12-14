@@ -41,9 +41,21 @@ VIDEO_FPS=24
 VIDEO_STEPS=40             # more = follows the prompt better, slower (sd-cli's own default: 20)
 VIDEO_CFG=4.5              # how strongly the prompt steers: ~3 loose, ~5 strict (colors may burn)
 VIDEO_SEED=${VIDEO_SEED:-random}   # random = a new take each run; the seed goes in the file name
+VIDEO_TAKES=${VIDEO_TAKES:-3}      # videos per run, each with a new seed (keep the best)
 # Things to avoid in every video: quality words only. Naming objects or body parts here (face, hands...)
 # pushes the model away from them. Lo-fi looks (VHS) are added afterwards with vhs.sh.
 VIDEO_NEG="worst quality, low quality, blurry, jittery, distorted, artifacts"
+
+# --- Image: stable-diffusion.cpp + FLUX 3 Image Klein, FLUX Kommunity licence (see IMAGE.md) ---
+IMAGE_DIR="/d/llm-models/flux3-image-klein"  # filled by ./get-image-model.sh (~10.8 GB)
+IMAGE_MODEL="flux3-image-klein-Q8_0.gguf"
+IMAGE_LLM="Qwen3VL-4B-Instruct-Q8_0.gguf"   # text encoder (Qwen3-VL 4B)
+IMAGE_VAE="flux2-vae.safetensors"       # the FLUX.2 VAE, which FLUX 3 uses too
+IMAGE_W=1344 IMAGE_H=768   # multiples of 64, about 1 megapixel, 16:9 like the videos
+IMAGE_STEPS=16             # distilled model: 16 steps, CFG 1, euler (sd.cpp docs)
+IMAGE_CFG=1.0
+IMAGE_SEED=${IMAGE_SEED:-random}   # random = a new image each time; the seed goes in the file name
+IMAGE_TAKES=${IMAGE_TAKES:-4}      # images per run, each with a new seed (keep the best)
 
 # Qwen recommended sampling
 SAMPLING="--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0"

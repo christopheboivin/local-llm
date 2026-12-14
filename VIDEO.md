@@ -22,7 +22,7 @@ for image/video models. Native binary, CUDA, no Python.
    ```bash
    ./video.sh prompts/example.txt
    ```
-   The result goes to `videos/example-s<seed>.webm` (video + sound). The first run also converts
+   It makes 3 takes, `videos/example-s<seed>.webm` (video + sound), one per seed. The first run also converts
    the text encoder to Q8_0 once (26 GB bf16 to ~15 GB). After that you can delete the bf16 file.
 
 ## Why LTX-2.5
@@ -59,6 +59,7 @@ still applies**: read it on the Lightricks page before using the videos.
 | `VIDEO_STEPS` | 40 | more = follows the prompt better, slower |
 | `VIDEO_CFG` | 4.5 | how strongly the prompt steers: ~3 loose, ~5 strict |
 | `VIDEO_SEED` | random | a new take each run; the seed goes in the file name |
+| `VIDEO_TAKES` | 3 | videos per run, each with a new seed; a fixed `VIDEO_SEED` makes one |
 | `VIDEO_NEG` | worst quality, blurry... | quality words only: an object or body part named here gets pushed out of the video |
 
 Extra `sd-cli` flags go after the prompt and win over `config.sh` for that run:
@@ -66,27 +67,56 @@ Extra `sd-cli` flags go after the prompt and win over `config.sh` for that run:
 ```bash
 ./video.sh prompts/example.txt -W 1280 -H 720      # final quality
 VIDEO_SEED=960291159 ./video.sh prompts/example.txt # same take again (seed from the file name)
+VIDEO_TAKES=1 ./video.sh prompts/example.txt       # a single take
 ./video.sh "a cat surfing a wave"                   # quick one-liner, no file
 ```
 
 ## Writing prompts
 
 One file per idea in `prompts/` (only `example.txt` is tracked by git). Lines are joined, so wrap
-freely, and quotes or apostrophes need no escaping. LTX pays most attention to what comes first:
+freely, and quotes or apostrophes need no escaping.
 
-1. **Look/style**: "home video, handheld", "35 mm film, shallow depth of field" (VHS: use `vhs.sh`).
-2. **Who and the main action**, in plain present tense: "An old man raises a glass toward the camera".
-3. **Speech** in quotes, with the language: `says in French: "..."`.
-4. **Setting and light**, then **camera**: "handheld", "slow push-in", "static tripod shot".
-5. **Audio**: voices, ambience, music.
+One flowing paragraph in the present tense, 4-8 sentences, each adding a concrete visual or sound
+detail ([prompting guide][guide]). Lightricks orders it shot, scene, action, characters, camera,
+audio, but with our Q4 model that lost the character (a man in a field, two women by a car): put
+**who** first, as in the prompts that worked.
 
-LTX wants **detailed** prompts (5-8 sentences): a short one leaves the seed in charge (a 4-line
-prompt gave a red cartoon on a tray). Describe only what should be seen: "never X" and the negative
-prompt pull or push the whole concept X. Video generation is partly luck: run the same prompt 2-3
-times (new seed each time) and keep the best. Every video stores its prompt and settings:
-`ffprobe -v error -show_entries format_tags videos/NAME.webm`.
-If an action is skipped, say it earlier and more plainly, or raise `VIDEO_CFG` a little.
+1. **Who**: age, hair, clothes, features. Show emotion with the body (raised brows, a laugh in the
+   voice), not with words like "happy".
+2. **Action**, in order from start to end, with the pauses written in ("he pauses"): the model
+   adds none by itself. Few, simple, plausible moves; busy scenes give artifacts.
+3. **Camera and framing**, with the shot sizes Lightricks uses: wide shot, medium shot, medium
+   close-up, close-up. Say how the subject looks after the move: "pushes in from a wide shot to a
+   medium shot of him from the waist up, both hands in frame". A close-up crops the hands, so a
+   gesture there gets lost. Skip "cowboy shot" (plan américain): the word may bring cowboys.
+4. **Look and setting**: "American TV commercial", "home video, handheld" (VHS: use `vhs.sh`);
+   place, time of day, one consistent light.
+5. **Audio**, last: name the three layers, voice, sound effects tied to visible things (the chair
+   creaks), ambience, and which one sits on top ("his voice clear over quiet porch ambience").
+
+**Fixing a take you like**: keep its seed (`VIDEO_SEED=... ./video.sh`) and change one thing at a
+time. A few changed words keep the same scene (a hat added, amber whisky); a rewritten prompt gives
+a different video, and several changes at once hide which one broke what.
+
+**Speech**: in quotes, in the language spoken ("says in French"), written as it should be heard:
+the model doesn't translate. Split a line into short phrases with one acting cue between them
+(pause, glance, gesture): a whole sentence comes out recited ([dialogue guide][dialogue], LTX-2.3).
+**Music** can drown the voice or turn into a song: leave it out of the prompt and add it afterwards
+with ffmpeg ([audio guide][audio]).
+
+Our own findings (not from Lightricks): a short prompt leaves the seed in charge (a 4-line prompt
+gave a red cartoon on a tray); "never X" and the negative prompt pull or push the whole concept X;
+"1950s rock and roll music" gave singing over the whole clip (removing that line alone fixed it); a hand that leaves the frame or holds
+an object can't also do a gesture (a glass vanished when the same hand raised a thumb).
+Video generation is partly luck: each run makes 3 takes (a new seed each), keep the best. Every
+video stores its prompt and settings: `ffprobe -v error -show_entries format_tags videos/NAME.webm`.
+If an action is skipped, say it more plainly, or raise `VIDEO_CFG` a little. Lightricks' own
+example guides the picture at 3.0 and the sound at 7.0; sd-cli has one `--cfg-scale` for both.
 Handy: ask the LLM (`./serve.sh`, before stopping it) to turn a rough idea into a prompt in this order.
+
+[guide]: https://docs.ltx.io/open-source-model/usage-guides/prompting-guide
+[dialogue]: https://ltx.io/blog/directing-dialogue-and-acting
+[audio]: https://ltx.io/blog/audio-in-ai-video-generation
 
 ## VHS look (`vhs.sh`)
 

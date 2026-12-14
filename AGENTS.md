@@ -7,7 +7,9 @@ text-to-video with sound (LTX-2.5) with stable-diffusion.cpp.
 - All settings live in `config.sh`. `serve.sh` starts llama.cpp's server (web UI on :8080),
   `ask.sh` is a smoke test, `mcp.json` gives the LLM web search (README.md).
 - Video: `get-video-model.sh` downloads LTX-2.5, `video.sh prompts/NAME.txt` makes
-  `videos/NAME-s<seed>.webm` (VIDEO.md); `vhs.sh` adds a VHS look with ffmpeg. Model choices and measurements: MODELS.md.
+  3 takes `videos/NAME-s<seed>.webm` (VIDEO.md); `vhs.sh` adds a VHS look with ffmpeg. Model choices and measurements: MODELS.md.
+- Image: `get-image-model.sh` downloads FLUX 3 Image Klein, `image.sh prompts/NAME.txt` makes
+  `images/NAME-s<seed>.png` (IMAGE.md).
 - Video editing: `get-comfyui.sh` installs ComfyUI portable (in `COMFY_DIR`) with Qwen-Image-Edit
   and Wan VACE; the method is in COMFYUI.md. Its `run_nvidia_gpu.bat` must start from its own folder.
 - Keep it KISS and lean: plain bash, no extra dependencies. Prefer free/open-source tools.
@@ -25,5 +27,5 @@ text-to-video with sound (LTX-2.5) with stable-diffusion.cpp.
 - After reinstalling `duckduckgo-mcp-server`, run `./patch-mcp-nat64.sh` again (NAT64 network).
 - Don't name script variables `TMP`, `TEMP`, `PATH`...: Windows programs read them (a `TMP=`
   once broke sd-cli's video saving).
-- `video.sh` passes user flags after its own; this assumes sd-cli keeps the last value of a
-  repeated flag (not verified yet).
+- `video.sh` passes user flags after its own; sd-cli keeps the last value of a repeated flag
+  (verified: `--video-frames 193` after the default 145 gave 193 frames).

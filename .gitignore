@@ -4,3 +4,4 @@ videos/
 *.webm
 prompts/*
 !prompts/example.txt
+images/

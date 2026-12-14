@@ -11,6 +11,7 @@ Run Qwen4-35B-A3B locally with llama.cpp on an RTX 4070 Ti SUPER (16 GB VRAM, 32
    it installs the slower Vulkan build. Installed: b13159.
    Which model to run and how to download it: [MODELS.md](MODELS.md).
    Video generation with sound (LTX-2.5): [VIDEO.md](VIDEO.md).
+   Image generation (FLUX 3 Image Klein): [IMAGE.md](IMAGE.md).
 2. Check `config.sh`: `LLAMA_CACHE` (default `/d/llm-models`) must be on the 1.8 TB SSD.
    `ask.sh` runs `ask.py` through [uv](https://docs.astral.sh/uv/) (`winget install astral-sh.uv`),
    which fetches Python itself; no packages needed.
