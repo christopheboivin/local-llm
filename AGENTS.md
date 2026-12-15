@@ -19,6 +19,9 @@ text-to-video with sound (LTX-2.5) with stable-diffusion.cpp.
 
 ## Gotchas
 
+- With no active screen (KVM switched away), the GPU stays in power saving and the LLM runs
+  ~4x slower. Before benchmarking remotely, check `nvidia-smi` `display_active`; see REMOTE.md.
+
 - The LLM server and video generation must never run together: both need ~21 GB RAM, and
   Windows would page to the SSD. `serve.sh` and `video.sh` refuse to start; keep those guards.
 - AI assistants running inside an app sandbox (e.g. the Claude desktop app) write AppData into a
