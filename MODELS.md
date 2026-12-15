@@ -77,3 +77,6 @@ quant of a repo: https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF/tree/main
 3. Watch VRAM and RAM in Task Manager, then tune `N_CPU_MOE` / `MOE_CACHE_MIB` using the table in README.md.
 4. Measured on this PC (2026-12-12): ~75 tok/s warm, VRAM 15.9 of 16.4 GB, ~22 GB RAM.
    MTP speculative decoding made it slower (see README.md), so it stays off.
+5. Measured headless (2026-12-15, screen switched away by KVM, same config): 15-19 tok/s over
+   3 benchmark runs, GPU in P8 at 210 MHz while generating, free RAM below 1 GB.
+   `--moe-cache-mib 0` gave 33 tok/s once, then a request hung. Fix: REMOTE.md.
